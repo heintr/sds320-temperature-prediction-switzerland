@@ -12,18 +12,18 @@ The final model was selected **only on 2023 validation data**, then refit on all
 
 | 2024 final test | MAE (°C) | RMSE (°C) | R² | Skill vs. persistence |
 | --- | ---: | ---: | ---: | ---: |
-| Selected HGB extended + MAE loss | **1.567** | **2.090** | **0.930** | **16.3%** |
-| HGB + XY + elevation | 1.643 | 2.169 | 0.925 | 12.2% |
+| Selected HGB delta-T + MAE loss | **1.569** | **2.094** | **0.930** | **16.2%** |
+| HGB + XY + elevation | 1.637 | 2.161 | 0.926 | 12.6% |
 | Linear weather-only | 1.709 | 2.273 | 0.918 | 8.7% |
 | Persistence (`tomorrow = today`) | 1.872 | 2.492 | 0.901 | 0.0% |
 
 Additional findings:
 
 - the selected model beats persistence in every month of 2024;
-- grid-cell error increases moderately with elevation (`r ≈ 0.48`);
+- grid-cell error increases moderately with elevation (`r ≈ 0.43`);
 - mean spatial bias is slightly negative, indicating a small tendency to underpredict;
-- over four seasonal 7-day benchmark windows, ECMWF TIGGE has MAE 2.084 °C and the ML model 2.120 °C, while the ML model has slightly lower RMSE and higher R²;
-- the ML model has lower daily MAE than ECMWF TIGGE on 19 of the 28 sampled benchmark days.
+- over four seasonal 7-day benchmark windows, ECMWF TIGGE has MAE 2.084 °C and the ML model 2.186 °C;
+- the ML model has lower daily MAE than ECMWF TIGGE on 16 of the 28 sampled benchmark days; its median daily MAE is 1.77 °C versus 2.13 °C for ECMWF, but a few rapid-change days raise its overall mean.
 
 These results describe a **historical next-day prediction experiment**, not an operational replacement for MeteoSwiss or ECMWF forecasting systems.
 
@@ -90,7 +90,7 @@ The experiment compares:
 - MAE-loss and delta-temperature variants;
 - climatology/residual variants.
 
-The validation winner is **HGB extended + MAE loss**.
+The validation winner is **HGB delta-T + MAE loss**.
 
 ## Spatial evaluation
 

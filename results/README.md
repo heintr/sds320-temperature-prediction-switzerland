@@ -17,7 +17,7 @@ Authoritative result files:
 The selected model in `models/selected_model.json` records:
 
 ```text
-HGB extended + MAE loss
-2023 validation MAE: 1.492 °C
-2024 test MAE:       1.567 °C
+HGB delta-T + MAE loss
+2023 validation MAE: 1.496 °C
+2024 test MAE:       1.569 °C
 ```
