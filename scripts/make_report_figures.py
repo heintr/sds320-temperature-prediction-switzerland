@@ -20,24 +20,22 @@ def savefig(fig, name, dpi=240):
 
 
 def make_workflow():
-    # Sized close to its final report width so text stays readable when embedded.
-    fig, ax = plt.subplots(figsize=(9.2, 1.9))
+    fig, ax = plt.subplots(figsize=(12.1, 2.45))
     ax.set_xlim(0, 7)
     ax.set_ylim(0, 1)
     ax.axis("off")
 
     boxes = [
-        ("Data", "MeteoSwiss\n2015–2024"),
-        ("Features", "weather · season\nlocation · elevation"),
-        ("Models", "persistence · linear\nboosted trees"),
-        ("Select", "2023\nvalidation MAE"),
+        ("Data", "MeteoSwiss\\n2015–2024"),
+        ("Features", "weather · season\\nlocation · elevation"),
+        ("Models", "persistence · linear\\nboosted trees"),
+        ("Select", "2023\\nvalidation MAE"),
         ("Refit", "2015–2023"),
         ("Test", "2024 only"),
-        ("Evaluate", "spatial errors\nECMWF benchmark"),
+        ("Evaluate", "spatial errors\\nECMWF benchmark"),
     ]
-
-    xs = np.linspace(0.04, 6.08, len(boxes))
-    w, h, y = 0.84, 0.55, 0.28
+    xs = np.linspace(0.05, 6.02, len(boxes))
+    w, h, y = 0.78, 0.54, 0.27
 
     for i, ((title, body), x) in enumerate(zip(boxes, xs)):
         patch = FancyBboxPatch(
@@ -48,14 +46,12 @@ def make_workflow():
         )
         ax.add_patch(patch)
         ax.text(
-            x + w / 2, y + 0.37, title,
-            ha="center", va="center",
-            fontsize=13, fontweight="bold",
+            x + w / 2, y + 0.36, title,
+            ha="center", va="center", fontsize=11.3, fontweight="bold"
         )
         ax.text(
             x + w / 2, y + 0.17, body,
-            ha="center", va="center",
-            fontsize=10.5, linespacing=1.02,
+            ha="center", va="center", fontsize=8.5, linespacing=1.04
         )
 
         if i < len(boxes) - 1:
@@ -63,19 +59,16 @@ def make_workflow():
             ax.add_patch(FancyArrowPatch(
                 (x + w + 0.012, y + h / 2),
                 (x2 - 0.012, y + h / 2),
-                arrowstyle="-|>",
-                mutation_scale=12,
-                linewidth=1.0,
+                arrowstyle="-|>", mutation_scale=12, linewidth=1.0
             ))
 
     ax.text(
-        3.5, 0.055,
+        3.48, 0.06,
         "Train 2015–2022 → validate 2023 → final test 2024",
-        ha="center", va="bottom", fontsize=10.5,
+        ha="center", va="bottom", fontsize=9.7
     )
-
-    fig.tight_layout(pad=0.08)
-    savefig(fig, "report_workflow.png")
+    fig.tight_layout(pad=0.12)
+    savefig(fig, "report_workflow.png", dpi=240)
 
 
 def make_model_comparison():

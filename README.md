@@ -272,3 +272,8 @@ No third-party raw weather or elevation data are redistributed in this repositor
 ## AI use
 
 AI-assisted work is documented transparently in [`AI_USE.md`](AI_USE.md). AI tools supported debugging, code review, visualisation refinement, repository organisation, and discussion of modelling choices. Reported results come from executed project code and saved outputs, not generated values.
+
+
+## Licence
+
+Project code is released under the [MIT License](LICENSE). Third-party data remain subject to the original provider terms.
