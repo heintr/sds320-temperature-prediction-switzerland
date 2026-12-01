@@ -23,7 +23,7 @@ Additional findings:
 - grid-cell error increases moderately with elevation (`r ≈ 0.43`);
 - mean spatial bias is slightly negative, indicating a small tendency to underpredict;
 - over four seasonal 7-day benchmark windows, ECMWF TIGGE has MAE 2.084 °C and the ML model 2.186 °C;
-- the ML model has lower daily MAE than ECMWF TIGGE on 16 of the 28 sampled benchmark days; its median daily MAE is 1.77 °C versus 2.13 °C for ECMWF, but a few rapid-change days raise its overall mean.
+- the ML model has lower daily MAE than ECMWF TIGGE on 16 of the 28 sampled benchmark days; its median daily MAE is 1.77 °C versus 2.13 °C for ECMWF, but three rapid-change days raise its overall mean.
 
 These results describe a **historical next-day prediction experiment**, not an operational replacement for MeteoSwiss or ECMWF forecasting systems.
 
@@ -81,14 +81,7 @@ The notebook also tests leakage-safe historical climatology features and residua
 
 ### Models
 
-The experiment compares:
-
-- persistence baseline;
-- linear regression variants;
-- Histogram Gradient Boosting (HGB) with coordinates/elevation;
-- extended HGB feature sets;
-- MAE-loss and delta-temperature variants;
-- climatology/residual variants.
+The experiment compares **11 learned candidate models** (three linear models and eight Histogram Gradient Boosting variants) plus the persistence baseline. The candidates include coordinate/elevation, extended-feature, MAE-loss, delta-temperature, climatology and residual formulations.
 
 The validation winner is **HGB delta-T + MAE loss**.
 
@@ -204,6 +197,17 @@ figures/leafmap_2024_error_enhanced.html
 
 Open that file in a browser if the notebook frontend does not render the interactive widget.
 
+
+### 5. Rebuild the report-ready figures
+
+The simplified final-report figures can be regenerated directly from the compact result CSVs without downloading the raw weather archive:
+
+```bash
+python scripts/make_report_figures.py
+```
+
+This recreates the committed `report_*.png` outputs in `figures/`.
+
 ## Main outputs
 
 ### Figures
@@ -236,6 +240,7 @@ This writes:
 - `report_workflow.png`
 - `report_model_comparison_2024.png`
 - `report_spatial_mae_2024.png`
+- `report_spatial_diagnostics_2024.png`
 - `report_elevation_bins_2024.png`
 - `report_tigge_daily_error.png`
 
