@@ -116,6 +116,8 @@ Important interpretation: the 2024 test measures **future-time generalisation at
 │   └── 03_leafmap_visuals.ipynb
 ├── src/
 │   └── project_utils.py
+├── scripts/
+│   └── make_report_figures.py
 ├── data/
 │   ├── README.md
 │   ├── raw/                  # downloaded data; ignored by Git
@@ -220,6 +222,24 @@ Open that file in a browser if the notebook frontend does not render the interac
 - `09_tigge_benchmark_mae.png` — TIGGE benchmark
 - `10_tigge_daily_error.png` — daily benchmark behaviour
 - `leafmap_2024_error_enhanced.html` — interactive spatial diagnostic
+
+### Report-ready figures
+
+The simplified final-report visuals are also committed and can be regenerated directly from the compact `results/*.csv` files without downloading the raw weather archive:
+
+```bash
+python scripts/make_report_figures.py
+```
+
+This writes:
+
+- `report_workflow.png`
+- `report_model_comparison_2024.png`
+- `report_spatial_mae_2024.png`
+- `report_elevation_bins_2024.png`
+- `report_tigge_daily_error.png`
+
+See [`figures/README.md`](figures/README.md) for details.
 
 ### Tables
 
